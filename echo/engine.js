@@ -49,7 +49,7 @@ const LAB=[...PARTS,['Your AI','Runs the whole engine']].map(([a,b],i)=>{const e
 const CARDS=PARTS.map((_,i)=>document.querySelector(`#p${i+1} .viz`)),INSIDE=document.getElementById('inside'),ET=document.querySelector('.et'),ES=document.querySelector('.es');
 
 let W=1,H=1,PORT=false,D=18,px=0,py=0,mx=0,my=0,T0=0,idle=false;
-function size(){W=innerWidth;H=cv.clientHeight||innerHeight;r.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix();PORT=W<900;}
+function size(){W=innerWidth;H=cv.clientHeight||innerHeight;r.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix();PORT=W<1200;}
 size();addEventListener('resize',size);
 addEventListener('pointermove',e=>{px=e.clientX/innerWidth*2-1;py=e.clientY/innerHeight*2-1;},{passive:true});
 const cl=x=>Math.min(1,Math.max(0,x)),ss=x=>{x=cl(x);return x*x*(3-2*x);},s5=x=>{x=cl(x);return x*x*x*(x*(x*6-15)+10);},eo=x=>1-Math.pow(1-cl(x),3);

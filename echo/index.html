@@ -103,10 +103,10 @@ footer svg{height:16px;width:auto;margin-bottom:10px}footer svg *{fill:#fff}
 .es p{color:#c2dde3;font-size:15px;line-height:1.5}
 .es .meta{justify-content:flex-start;flex-wrap:wrap;gap:6px 10px;margin-top:16px;font-size:11px}
 .es .hbtn{margin-top:18px}
-@media (max-width:899px){
+@media (max-width:1199px){
   .et{left:20px;right:20px;top:11svh;transform:none;max-width:none;text-align:center}.et h1{font-size:34px;margin-top:10px}
   .es{left:20px;right:20px;top:auto;bottom:3svh;transform:none;width:auto;text-align:center}.es p{display:none}
-  .es .meta{justify-content:center;margin-top:0}.es .hbtn{justify-content:center;margin-top:12px}
+  body .ehero .es .meta{justify-content:center;margin-top:0}.es .hbtn{justify-content:center;margin-top:12px}
   body:not(:has(.map)) .es .hbtn{justify-content:center}
 }
 </style>
@@ -174,6 +174,7 @@ body:not(:has(.map)) .hbtn{justify-content:flex-start}
 .sl.l{text-align:right}.sl::after{content:"";position:absolute;top:10px;width:22px;height:1px;background:#a9e1ec}.sl::before{content:"";position:absolute;top:5px;width:11px;height:11px;border-radius:3px;background:#3fd0e0;box-shadow:0 0 12px #3fd0e0}
 .sl.l{padding-right:20px}.sl.l::before{right:0}.sl.l::after{right:-26px}.sl.r{padding-left:20px}.sl.r::before{left:0}.sl.r::after{left:-26px}
 @media (max-width:899px){.sl b{font-size:13px}.sl i{display:none}.sl::after{width:10px}.sl.l::after{right:-13px}.sl.r::after{left:-13px}.sl::before{width:8px;height:8px;top:4px}.sl.l{padding-right:13px}.sl.r{padding-left:13px}}
+@media (max-width:1399px){.sl i{display:none}}
 /* six parts: icon scenes */
 .viz{display:grid;place-items:center;height:132px;margin:14px 0 2px}.viz svg{overflow:visible;max-width:100%}
 .viz .rg{fill:rgba(63,208,224,.05);stroke:rgba(63,208,224,.2);stroke-width:1}
@@ -280,5 +281,5 @@ body:not(:has(.map)) .hbtn{justify-content:flex-start}
 const run=()=>{q=0;const h=innerHeight;P.forEach(e=>{const r=e.getBoundingClientRect(),py=parseFloat(e.style.getPropertyValue('--py'))||0,c=r.top-py+r.height/2;if(c>-h&&c<2*h)e.style.setProperty('--py',((c-h/2)*e.dataset.par).toFixed(1)+'px');});};
 if(!still){addEventListener('scroll',()=>q||(q=requestAnimationFrame(run)),{passive:true});run();}
 document.querySelectorAll('.glass').forEach(g=>g.addEventListener('pointermove',e=>{const r=g.getBoundingClientRect();g.style.setProperty('--mx',e.clientX-r.left+'px');g.style.setProperty('--my',e.clientY-r.top+'px');}));}</script>
-<script type="module" src="engine.js?v=5"></script>
+<script type="module" src="engine.js?v=6"></script>
 </body></html>

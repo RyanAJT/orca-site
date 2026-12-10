@@ -62,10 +62,12 @@ function frame(now){requestAnimationFrame(frame);
  if(!T0)T0=now;const t=QT||(still?9:(now-T0)/1000);mx+=(px-mx)*.05;my+=(py-my)*.05;
  // fit: the stack takes the free space between the headline and the copy (desktop) or the full width (phone)
  let cx=W/2,avail=W;if(!PORT){const a=ET.getBoundingClientRect().right+sy*0,b=ES.getBoundingClientRect().left;cx=(a+b)/2;avail=b-a;}
- const discPx=Math.min(PORT?W*.43:avail*.36,300);D=Math.max(3*W/(2*TAN*(W/H)*discPx),5.5/(2*TAN*(PORT?.43:.6)));
+ // phones: the stack lives in the gap between the headline and the price row, measured (browser bars change the height)
+ let cyF=.53,hF=.6;if(PORT){const a=ET.getBoundingClientRect().bottom+sy,b=ES.getBoundingClientRect().top+sy;cyF=(a+b)/2/H;hF=Math.max(.2,(b-a-28)/H);}
+ const discPx=Math.min(PORT?W*.43:avail*.36,300);D=Math.max(3*W/(2*TAN*(W/H)*discPx),6.3/(2*TAN*hF));
  const vhW=2*TAN*D,wpp=vhW/H;                                   // world height at the stack, world units per pixel
  cam.position.set(mx*.9,2+D*.25-my*.5,D);cam.lookAt(0,2,0);cam.updateMatrixWorld();
- G.position.set((cx-W/2)*wpp,(.5-(PORT?.545:.53))*vhW-.05,0);
+ G.position.set((cx-W/2)*wpp,(.5-cyF)*vhW-.05,0);
  const M=s5((sy-H*.04)/(H*.3));                                 // how far the hero has let go
  layers.forEach((d,i)=>{const u=d.userData;
   const k=ss((t-.8-i*.1)/1.1),y=yAs(i)+(yEx(i)-yAs(i))*k+Math.sin(t*.9+i*.9)*.05*k;

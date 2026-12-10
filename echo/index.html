@@ -281,5 +281,5 @@ body:not(:has(.map)) .hbtn{justify-content:flex-start}
 const run=()=>{q=0;const h=innerHeight;P.forEach(e=>{const r=e.getBoundingClientRect(),py=parseFloat(e.style.getPropertyValue('--py'))||0,c=r.top-py+r.height/2;if(c>-h&&c<2*h)e.style.setProperty('--py',((c-h/2)*e.dataset.par).toFixed(1)+'px');});};
 if(!still){addEventListener('scroll',()=>q||(q=requestAnimationFrame(run)),{passive:true});run();}
 document.querySelectorAll('.glass').forEach(g=>g.addEventListener('pointermove',e=>{const r=g.getBoundingClientRect();g.style.setProperty('--mx',e.clientX-r.left+'px');g.style.setProperty('--my',e.clientY-r.top+'px');}));}</script>
-<script type="module" src="engine.js?v=6"></script>
+<script type="module" src="engine.js?v=7"></script>
 </body></html>
